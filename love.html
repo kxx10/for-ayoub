@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayoub ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e73,#ff8fab);
+    font-family:'Cairo',sans-serif;
+    direction:rtl;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:750px;
+    padding:50px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+}
+
+h1{
+    font-family:'Amiri',serif;
+    color:#e91e63;
+    font-size:36px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s ease;
+    margin:10px;
+}
+
+#yes{
+    background:#e91e63;
+    color:white;
+}
+
+#no{
+    background:#ffc1d3;
+    color:#880e4f;
+}
+
+.warning{
+    color:#c2185b;
+    font-weight:600;
+    margin-bottom:15px;
+    display:none;
+}
+
+#message{
+    display:none;
+    text-align:right;
+    margin-top:20px;
+    font-size:20px;
+    line-height:2;
+    color:#444;
+    white-space:pre-line;
+    font-family:'Amiri',serif;
+}
+
+.final-line{
+    margin-top:25px;
+    font-size:22px;
+    font-weight:700;
+    color:#b0003a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="question">
+    <h1>هل ستكون حبي؟ ❤️</h1>
+    <div class="warning" id="warningText">
+          ايا عاد تحكي بجدك تو؟؟
+    </div>
+
+    <button id="yes">إي ❤️</button>
+    <button id="no">لا 💔</button>
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+let noBtn = document.getElementById("no");
+let yesBtn = document.getElementById("yes");
+let warning = document.getElementById("warningText");
+let question = document.getElementById("question");
+let messageBox = document.getElementById("message");
+
+let noSize = 1;
+let yesSize = 1;
+
+noBtn.addEventListener("click", function(){
+    noSize -= 0.2;
+    yesSize += 0.15;
+
+    warning.style.display = "block";
+    noBtn.style.transform = "scale(" + noSize + ")";
+    yesBtn.style.transform = "scale(" + yesSize + ")";
+
+    if(noSize <= 0.2){
+        noBtn.style.display = "none";
+    }
+});
+
+yesBtn.addEventListener("click", function(){
+    question.style.display = "none";
+    messageBox.style.display = "block";
+
+let text = `اهلا ايوب ❤️
+
+حبيت نكتبلك رسالة بالانقلي باش تكون مميزة،
+و كل ما قلت مش لازم، خليني نعبر على حبي ليك بالدارجة خاطرها أقرب لقلبي.
+
+ايوب، انا ارتحت معاك برشا في علاقتي بيك منلي تعرفت عليك في الصيف لتو.
+و انت اكثر عبد نحكي معاه،
+نرتاح معاه،
+نفرغلو قلبي،
+و انت مصدر سعادتي ❤️
+
+حتى وقت نكون متقلقة نلقاك بجنبي،
+و وقت نكون فرحانة نلقاك تفرح معايا.
+
+بدلت في حياتي حاجات،
+بدلت في مخي حاجات،
+و فرحانة بالتغيير هذا خاطر تغيير للافضل، موش تغيير خايب.
+
+يا ايوب والله منعرفش،
+مانيّش من احسن الناس الي يعرفو يعبرو على مشاعرهم،
+اما حبيت نقلك راك تعنيلي برشا،
+و راني والله نموت عليك ❤️
+و نستمتع بكل لحظة نكون فيها معاك.
+
+حبيت نمزج بين غرامي و حبي ليك،
+و نعملك حاجة بسيطة نعبرلك فيها على حبي.
+
+صحيح الكود هذا جا متأخر،
+كان المفروض يوصلك في عيد الحب،
+سمحني تأخرت،
+اما كما يقولوا:
+تأتي متأخرا خير من أن لا تأتي أبدا.
+
+حبيت نقلك ربي يخليك ليا،
+و إن شاء الله علاقتنا تستمر و تولي ما خير في المستقبل.
+`;
+
+let finalText = `
+
+يا عمري و يا روحي و يا حياتيييي ❤️
+نتمنالك كل خير في هالدنيا،
+إن شاء الله كل حاجة تحب عليها تتحققلك،
+و ربي يحلها في وجهك،
+و إن شاء الله تبقى معايا...
+منحبش نخسرك يا ايوب،
+نموت عليك يا روحييي 💋 هيهيهي ❤️`;
+
+let i = 0;
+
+function typeMain(){
+    if(i < text.length){
+        messageBox.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeMain, 40);
+    } else {
+        // بعد انتهاء النص الرئيسي ننشئ finalSpan
+        let finalSpan = document.createElement("div");
+        finalSpan.className = "final-line";
+        messageBox.appendChild(finalSpan);
+        let j = 0;
+
+        function typeFinal(){
+            if(j < finalText.length){
+                finalSpan.innerHTML += finalText.charAt(j);
+                j++;
+                setTimeout(typeFinal, 50);
+            }
+        }
+
+        setTimeout(typeFinal, 1000); // تأخير قبل كتابة الجملة الأخيرة
+    }
+}
+
+typeMain();
+
+});
+</script>
+
+</body>
+</html>
